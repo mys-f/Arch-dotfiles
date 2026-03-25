@@ -1,0 +1,108 @@
+// Based on many examples
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+    "source": "arch2",
+    "color": {
+        "1": "white",
+        "2": "white"
+    }
+    },
+    "display": {
+        "separator": "",
+         "constants": [
+        // CONSTANT {$1} - VERTICAL BARS
+        "\u001b[37m│                                     │\u001b[37D\u001b[39m",
+        //constant {$2}
+        "\u001b[37m│                                                   │\u001b[51D\u001b[39m"
+      ]
+          },
+    "modules": [
+        "break",
+        {
+            "type": "custom",
+            "key": " ",
+            "format": "{#37}╭  user ───────────────────────────────────────────╮",
+        },
+        {
+            "type": "title",
+            "format": "{$2}{#37}{user-name}{#37}@{#37}{host-name}"
+        },
+        {
+            "key": "{#37}╰───────────────────────────────────────────────────╯",
+            "type": "custom"
+        },
+        {
+            "type": "custom",
+            "key": "{#37}╭────────────╮",
+            "format": "{#37}╭─────────────────────────────────────╮",
+        },
+        {
+            "key": "{#37}│ {#37}󰇅 machine  {#37}│",
+            "type": "host",
+            "format": "{$1}{name}  {#37}{version}"
+        },
+        {
+            "key": "{#37}│ {#37}{icon} distro   {#37}│",
+            "type": "os",
+            "format": "{$1}{pretty-name} {codename} {#37}[{version}] [{arch}]"
+        },
+        {
+            "key": "{#37}│ {#37}{icon} kernel   {#37}│",
+            "type": "kernel",
+            "format": "{$1}{sysname}  {#37}[v{release}]"
+        },
+        {
+            "key": "{#37}│ {#37}󰇄 desktop  {#37}│",
+            "type": "de",
+            "format": "{$1}{pretty-name}  {#37}[v{version}]"
+        },
+        {
+            "key": "{#37}│ {#37} terminal {#37}│",
+            "type": "terminal",
+            "format": "{$1}{pretty-name}  {#37}[{version}]"
+        },
+        {
+            "key": "{#37}│ {#37} shell    {#37}│",
+            "type": "shell",
+            "format": "{$1}{pretty-name}  {#37}[v{version}]"
+        },
+        {
+            "key": "{#37}│ {#37}{icon} cpu      {#37}│",
+            "type": "cpu",
+            "showPeCoreCount": true,
+            "temp": true,
+            "format": "{$1}{name} {#37}"
+        },
+        {
+            "type": "gpu",
+            "key": "{#37}│ {#37}{icon} gpu      {#37}│",
+            "detectionMethod": "auto",
+            "driverSpecific": true,
+            "format": "{$1}{name}"
+        },
+        {
+            "key": "{#37}│ {#37}{icon} memory   {#37}│",
+            "type": "memory",
+            "format": "{$1}{used} / {total} {#37}({percentage}{#37})"
+        },
+        {
+            "type": "custom",
+            "key": "{#37}╰────────────╯",
+            "format": "{#37}╰─────────────────────────────────────╯",
+        },
+        {
+            "type": "custom",
+            "key": " ",
+            "format": "{#37}╭ 󱥚 colors ─────────────────────────────────────────╮",
+        },
+        {
+            "type": "custom",
+            "format": "{$2}{#37}󰮯  {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 {#37}󰊠 "
+        },
+        {
+            "key": "{#37}╰───────────────────────────────────────────────────╯",
+            "type": "custom"
+        }
+    ]
+}
